@@ -48,7 +48,7 @@ Shader "Hidden/SSPR/HashResolve"
                 uint hash = LOAD_TEXTURE2D(_MainTex, screenPos);
                 half4 c = 0;
                 if(hash < 0xffffffff){
-                    float2 pos = float2(hash & 0xffff,hash >> 16);
+                    float2 pos = float2(hash & 0xfff, (hash >> 12) & 0xfff);
                     c = LOAD_TEXTURE2D(_CameraOpaqueTexture,pos);
 
                     // float2 uv = pos /_CameraOpaqueTexture_TexelSize.xy;

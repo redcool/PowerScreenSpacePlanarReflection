@@ -43,14 +43,14 @@ namespace PowerUtilities.SSPR
         [HelpBox(lineCount =7)]
         [SerializeField]
         string helpStr = @"
-    version : 0.2
+    version : 0.3 (Multi-Direction & Multi-Plane)
     Usage:
     1 add SSPRFeature to UniversalRenderPipelineAsset_Renderer
         1.1 create Setting SO
-        1.2 change params
-    2 add 3D plane to scene
+        1.2 choose DirectionPreset (Floor/Ceiling/Walls/Custom) or add extraPlanes
+    2 add 3D plane/wall/ceiling to scene (optionally attach SSPRPlaneBinder)
         2.1 assign SSPRFeature/Shaders/ShowReflectionTexture.mat to plane
-        2.2 chang plane'mat renderqueue > 2500
+        2.2 change plane'mat renderqueue > 2500
 ";
 
         SSPRPass ssprPass;
@@ -89,6 +89,12 @@ namespace PowerUtilities.SSPR
             ssprPass.renderPassEvent = settingSO.renderEvent + settingSO.renderEventOffset;
 
             renderer.EnqueuePass(ssprPass);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            ssprPass?.Dispose();
+            base.Dispose(disposing);
         }
     }
 
